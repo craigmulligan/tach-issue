@@ -1,0 +1,27 @@
+exclude = [
+    "**/*__pycache__",
+    "**/*egg-info",
+    "**/docs",
+    "**/tests",
+    "**/venv",
+]
+source_roots = [
+    ".",
+]
+
+[[modules]]
+path = "src.baz"
+depends_on = ["src.foo"]
+
+[[modules]]
+path = "src.bar"
+depends_on = ["src.foo"]
+
+[[modules]]
+path = "src.foo"
+depends_on = []
+
+[[interfaces]]
+expose = ["Foo"]
+from = ["src.foo"]
+visibility = ["src.bar"] # Notice no "src.baz"
