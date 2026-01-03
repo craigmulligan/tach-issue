@@ -1,20 +1,14 @@
-exclude = [
-    "**/*__pycache__",
-    "**/*egg-info",
-    "**/docs",
-    "**/tests",
-    "**/venv",
-]
 source_roots = [
     ".",
 ]
+exact = true
 
 layers = ["api", "service", "repo"]
 
 [[modules]]
 path = "src.baz"
 depends_on = ["src.foo"]
-layer = "api"
+layer = "repo"
 
 [[modules]]
 path = "src.bar"
@@ -24,4 +18,4 @@ layer = "service"
 [[modules]]
 path = "src.foo"
 depends_on = []
-layer = "repo"
+layer = "api"
