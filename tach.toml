@@ -9,19 +9,19 @@ source_roots = [
     ".",
 ]
 
+layers = ["api", "service", "repo"]
+
 [[modules]]
 path = "src.baz"
 depends_on = ["src.foo"]
+layer = "api"
 
 [[modules]]
 path = "src.bar"
 depends_on = ["src.foo"]
+layer = "service"
 
 [[modules]]
 path = "src.foo"
 depends_on = []
-
-[[interfaces]]
-expose = ["Foo"]
-from = ["src.foo"]
-visibility = ["src.bar"] # Notice no "src.baz"
+layer = "repo"
